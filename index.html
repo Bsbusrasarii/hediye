@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sürpriz 🎁</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont;
+    }
+
+    .gift-container {
+      text-align: center;
+    }
+
+    .gift {
+      width: 70vw;
+      max-width: 260px;
+      aspect-ratio: 1;
+      background: #e63946;
+      position: relative;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .ribbon-v, .ribbon-h {
+      position: absolute;
+      background: #ffd166;
+    }
+
+    .ribbon-v {
+      width: 18%;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .ribbon-h {
+      height: 18%;
+      width: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .tap {
+      margin-top: 15px;
+      font-size: 1rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .surprise {
+      text-align: center;
+      animation: fade 0.8s ease forwards;
+    }
+
+    .surprise img {
+      width: 85vw;
+      max-width: 320px;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+    }
+
+    .note {
+      margin: 18px auto 0;
+      padding: 14px;
+      width: 90vw;
+      max-width: 360px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 14px;
+      font-size: 1rem;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="gift-container" id="gift">
+    <div class="gift">
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+    </div>
+    <div class="tap">🎁 Dokun ve aç 🎁</div>
+  </div>
+
+  <div class="surprise hidden" id="surprise">
+    <img src="Screenshot_2025-12-30-18-25-10-771_com.android.chrome.png" alt="Hediye">
+    <div class="note">
+      Mutlu yıllar umarım hediyeni beğenmişsindir,  
+      kullandıkça beni hatırla 🎉🎁
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("gift").onclick = () => {
+      document.getElementById("gift").style.display = "none";
+      document.getElementById("surprise").classList.remove("hidden");
+    };
+  </script>
+
+</body>
+</html>
